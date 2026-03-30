@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: your-username/lat-check-action@v1
+      - uses: lars20070/lat-check-action@v1
         with:
           node-version: "22"  # optional, defaults to 22
 ```
