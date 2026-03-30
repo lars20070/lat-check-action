@@ -1,0 +1,29 @@
+name: "lat check"
+description: "Runs lat.md's lat check to validate the documentation"
+author: "lars20070"
+
+branding:
+  icon: "file-text"
+  color: "blue"
+
+inputs:
+  node-version:
+    description: "Node.js version to use"
+    required: false
+    default: "22"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install lat.md
+      run: npm install -g lat.md
+      shell: bash
+
+    - name: Run lat check
+      run: lat check
+      shell: bash
